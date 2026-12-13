@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glow House | Hair, Nails &amp; Makeup Studio</title>
+  <meta name="description" content="Glow House is a warm, modern beauty salon specializing in hair styling, luxury nail care, and editorial makeup. Book your appointment online in minutes." />
+
+  <!-- Google Fonts: Cormorant Garamond (Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       GLOW HOUSE DESIGN TOKENS & THEME
+       ========================================= */
+    :root {
+      --gh-ivory: #FAF7F2;
+      --gh-surface: #FFFFFF;
+      --gh-blush: #F2DFE0;
+      --gh-blush-deep: #EAD0D1;
+      --gh-plum: #4A2545;
+      --gh-plum-hover: #381B34;
+      --gh-plum-soft: rgba(74, 37, 69, 0.08);
+      --gh-charcoal: #2D242C;
+      --gh-muted: #6D5F66;
+      --gh-border: rgba(74, 37, 69, 0.14);
+      --gh-radius: 1.15rem;
+      --gh-radius-sm: 0.75rem;
+      --gh-shadow: 0 12px 32px rgba(45, 36, 44, 0.06);
+      --gh-shadow-hover: 0 18px 40px rgba(74, 37, 69, 0.12);
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--gh-ivory);
+      color: var(--gh-charcoal);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, .font-serif {
+      font-family: var(--font-heading);
+      color: var(--gh-charcoal);
+      letter-spacing: -0.01em;
+    }
+
+    .display-title {
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      font-weight: 600;
+      line-height: 1.06;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gh-plum);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background-color: var(--gh-plum);
+      opacity: 0.5;
+    }
+
+    /* Buttons */
+    .btn-plum {
+      background-color: var(--gh-plum);
+      color: #fff;
+      border: 1px solid var(--gh-plum);
+      border-radius: 50rem;
+      padding: 0.7rem 1.65rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-plum:hover, .btn-plum:focus {
+      background-color: var(--gh-plum-hover);
+      border-color: var(--gh-plum-hover);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(74, 37, 69, 0.2);
+    }
+
+    .btn-outline-plum {
+      background-color: transparent;
+      color: var(--gh-plum);
+      border: 1.5px solid var(--gh-plum);
+      border-radius: 50rem;
+      padding: 0.68rem 1.6rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-plum:hover, .btn-outline-plum:focus {
+      background-color: var(--gh-plum);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Navbar */
+    .gh-navbar {
+      background-color: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gh-border);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .gh-brand {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gh-plum) !important;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .gh-nav-link {
+      color: var(--gh-charcoal) !important;
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.5rem 0.9rem !important;
+      border-radius: 50rem;
+      transition: all 0.2s ease;
+    }
+
+    .gh-nav-link:hover {
+      color: var(--gh-plum) !important;
+      background-color: var(--gh-plum-soft);
+    }
+
+    .gh-nav-link.active {
+      color: var(--gh-plum) !important;
+      background-color: var(--gh-blush);
+      font-weight: 600;
+    }
+
+    /* SPA View Transitions */
+    .spa-view {
+      display: none;
+      animation: fadeUp 0.38s ease forwards;
+    }
+
+    .spa-view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cards & Surfaces */
+    .gh-card {
+      background-color: var(--gh-surface);
+      border: 1px solid var(--gh-border);
+      border-radius: var(--gh-radius);
+      box-shadow: var(--gh-shadow);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .gh-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--gh-shadow-hover);
+    }
+
+    .gh-card-static {
+      background-color: var(--gh-surface);
+      border: 1px solid var(--gh-border);
+      border-radius: var(--gh-radius);
+      box-shadow: var(--gh-shadow);
+    }
+
+    .bg-blush-soft {
+      background-color: var(--gh-blush);
+    }
+
+    .bg-blush-tint {
+      background-color: #F7ECEC;
+    }
+
+    /* Editorial Images */
+    .img-editorial {
+      width: 100%;
+      object-fit: cover;
+      background-color: var(--gh-blush);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      border-radius: 2rem 2rem 2rem 0.5rem;
+      overflow: hidden;
+      border: 1px solid var(--gh-border);
+      box-shadow: 0 24px 50px rgba(74, 37, 69, 0.14);
+      aspect-ratio: 4 / 5;
+      max-height: 580px;
+    }
+
+    .hero-floating-badge {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      right: 1.25rem;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gh-border);
+      border-radius: 1rem;
+      padding: 0.9rem 1.15rem;
+    }
+
+    /* Badges & Pills */
+    .badge-blush {
+      background-color: var(--gh-blush);
+      color: var(--gh-plum);
+      font-weight: 600;
+      font-size: 0.76rem;
+      padding: 0.4em 0.85em;
+      border-radius: 50rem;
+    }
+
+    .badge-editable {
+      background-color: rgba(74, 37, 69, 0.07);
+      color: var(--gh-muted);
+      border: 1px dashed rgba(74, 37, 69, 0.28);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3em 0.75em;
+      border-radius: 50rem;
+    }
+
+    /* Filter / Tab Pills */
+    .gh-pill-btn {
+      background-color: var(--gh-surface);
+      color: var(--gh-charcoal);
+      border: 1px solid var(--gh-border);
+      border-radius: 50rem;
+      padding: 0.55rem 1.3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .gh-pill-btn:hover {
+      border-color: var(--gh-plum);
+      color: var(--gh-plum);
+    }
+
+    .gh-pill-btn.active {
+      background-color: var(--gh-plum);
+      color: #fff;
+      border-color: var(--gh-plum);
+    }
+
+    /* Gallery Items */
+    .gallery-tile {
+      position: relative;
+      border-radius: var(--gh-radius);
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--gh-border);
+      background-color: var(--gh-blush);
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-tile:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(45, 36, 44, 0.82) 0%, rgba(45, 36, 44, 0.05) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem;
+      color: #fff;
+      opacity: 0.92;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Time Slot Pills */
+    .time-slot-btn {
+      border: 1px solid var(--gh-border);
+      background-color: var(--gh-surface);
+      color: var(--gh-charcoal);
+      border-radius: var(--gh-radius-sm);
+      padding: 0.6rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    .time-slot-btn:hover:not(:disabled) {
+      border-color: var(--gh-plum);
+      color: var(--gh-plum);
+      background-color: var(--gh-plum-soft);
+    }
+
+    .time-slot-btn.selected {
+      background-color: var(--gh-plum);
+      color: #fff;
+      border-color: var(--gh-plum);
+    }
+
+    /* Form Controls */
+    .form-control, .form-select {
+      border-color: var(--gh-border);
+      border-radius: var(--gh-radius-sm);
+      padding: 0.7rem 0.95rem;
+      font-size: 0.94rem;
+      background-color: var(--gh-surface);
+      color: var(--gh-charcoal);
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--gh-plum);
+      box-shadow: 0 0 0 0.22rem rgba(74, 37, 69, 0.14);
+    }
+
+    .form-check-input:checked {
+      background-color: var(--gh-plum);
+      border-color: var(--gh-plum);
+    }
+
+    /* Accordion Custom */
+    .accordion-item {
+      border: 1px solid var(--gh-border);
+      border-radius: var(--gh-radius-sm) !important;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      background-color: var(--gh-surface);
+    }
+
+    .accordion-button {
+      font-weight: 600;
+      color: var(--gh-charcoal);
+      background-color: var(--gh-surface);
+      padding: 1.05rem 1.25rem;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: var(--gh-blush);
+      color: var(--gh-plum);
+      box-shadow: none;
+    }
+
+    .accordion-button:focus {
+      box-shadow: 0 0 0 0.2rem rgba(74, 37, 69, 0.12);
+    }
+
+    /* Footer */
+    .gh-footer {
+      background-color: #2D242C;
+      color: rgba(250, 247, 242, 0.85);
+    }
+
+    .gh-footer a {
+      color: rgba(250, 247, 242, 0.78);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .gh-footer a:hover {
+      color: var(--gh-blush);
+    }
+
+    @media (max-width: 991.98px) {
+      .hero-image-wrap {
+        max-height: 440px;
+        margin-top: 1.5rem;
+      }
+    }
+
+    @media print {
+      .gh-navbar, .gh-footer, .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================
+       STICKY NAVIGATION BAR
+       ========================================= -->
+  <nav class="navbar navbar-expand-lg gh-navbar sticky-top py-2 py-lg-3" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand gh-brand" href="#home" data-route="home">
+        <i class="bi bi-stars" aria-hidden="true"></i>
+        <span>Glow House</span>
+      </a>
+
+      <!-- Mobile quick Book button + menu toggler -->
+      <div class="d-flex align-items-center gap-2 d-lg-none">
+        <button class="btn btn-plum btn-sm px-3 py-2" data-route="book">Book</button>
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-2" style="color: var(--gh-plum);"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto my-3 my-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link gh-nav-link active" href="#home" data-route="home">Home</a></li>
+          <li class="nav-item"><a class="nav-link gh-nav-link" href="#services" data-route="services">Services</a></li>
+          <li class="nav-item"><a class="nav-link gh-nav-link" href="#team" data-route="team">Our Team</a></li>
+          <li class="nav-item"><a class="nav-link gh-nav-link" href="#gallery" data-route="gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link gh-nav-link" href="#contact" data-route="contact">Contact &amp; FAQs</a></li>
+        </ul>
+        <div class="d-none d-lg-block">
+          <button class="btn btn-plum" data-route="book">
+            <i class="bi bi-calendar-heart me-1" aria-hidden="true"></i> Book an appointment
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subtle Editable Demo Banner -->
+  <div class="bg-blush-soft border-bottom py-2 text-center no-print" style="border-color: var(--gh-border) !important;">
+    <div class="container">
+      <small class="text-dark">
+        <i class="bi bi-info-circle me-1" style="color: var(--gh-plum);"></i>
+        <strong>Demo Preview:</strong> Prices, staff profiles, schedules, contact info, and policies are editable sample placeholders stored in <code>SALON_DATA</code>.
+      </small>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MAIN SPA CONTENT AREA
+       ========================================= -->
+  <main id="app-main">
+
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="spa-view active" aria-labelledby="home-heading">
+      <!-- Hero Section -->
+      <div class="container py-5 py-lg-6">
+        <div class="row align-items-center g-5 py-lg-3">
+          <div class="col-lg-6">
+            <span class="eyebrow mb-3">Hair &bull; Nails &bull; Makeup Studio</span>
+            <h1 id="home-heading" class="display-title mb-4">
+              Timeless beauty, <span class="fst-italic" style="color: var(--gh-plum);">thoughtfully</span> crafted for you.
+            </h1>
+            <p class="lead mb-4" style="color: var(--gh-muted); font-size: 1.08rem;">
+              Welcome to <strong>Glow House</strong>—a calm, modern beauty sanctuary dedicated to healthy hair, refined nail artistry, and luminous, skin-first makeup.
+            </p>
+            <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
+              <button class="btn btn-plum btn-lg px-4" data-route="book">
+                <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>Book an appointment
+              </button>
+              <button class="btn btn-outline-plum btn-lg px-4" data-route="services">
+                Explore Services
+              </button>
+            </div>
+            <div class="d-flex flex-wrap gap-4 pt-2" style="color: var(--gh-muted); font-size: 0.9rem;">
+              <span><i class="bi bi-star-fill text-warning me-1"></i> 4.9/5 Sample Rating</span>
+              <span><i class="bi bi-shield-check me-1" style="color: var(--gh-plum);"></i> Sterile Tools &amp; Quality Products</span>
+              <span><i class="bi bi-clock me-1" style="color: var(--gh-plum);"></i> Flexible Online Booking</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-image-wrap mx-auto">
+              <img
+                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
+                alt="Editorial beauty salon interior and hair styling at Glow House"
+                class="img-editorial h-100"
+                onerror="this.src='https://placehold.co/800x1000/F2DFE0/4A2545?text=Glow+House+Beauty';"
+              />
+              <div class="hero-floating-badge d-flex align-items-center justify-content-between gap-3">
+                <div>
+                  <div class="fw-bold font-serif fs-5" style="color: var(--gh-plum);">Now Accepting Bookings</div>
+                  <small style="color: var(--gh-muted);">Hair, Nails &amp; Bridal/Event Glam</small>
+                </div>
+                <button class="btn btn-plum btn-sm px-3" data-route="book">Reserve</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Services -->
+      <div class="bg-blush-tint py-5 border-top border-bottom" style="border-color: var(--gh-border) !important;">
+        <div class="container py-lg-4">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+            <div>
+              <span class="eyebrow mb-2">Featured Services</span>
+              <h2 class="section-title mb-0">Signature studio treatments</h2>
+            </div>
+            <button class="btn btn-outline-plum align-self-start" data-route="services">
+              View Full Menu <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+
+          <div class="row g-4" id="home-featured-services">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- About / Philosophy -->
+      <div class="container py-5 my-lg-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="row g-3">
+              <div class="col-7">
+                <img
+                  src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80"
+                  alt="Warm minimalist beauty studio moments"
+                  class="img-editorial rounded-4 shadow-sm"
+                  style="aspect-ratio: 4/5;"
+                  onerror="this.src='https://placehold.co/600x750/F2DFE0/4A2545?text=Glow+Studio';"
+                />
+              </div>
+              <div class="col-5 d-flex flex-column justify-content-center gap-3">
+                <img
+                  src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80"
+                  alt="Clean gel manicure detail"
+                  class="img-editorial rounded-4 shadow-sm"
+                  style="aspect-ratio: 1/1;"
+                  onerror="this.src='https://placehold.co/400x400/F2DFE0/4A2545?text=Nail+Care';"
+                />
+                <div class="bg-blush-soft p-3 p-md-4 rounded-4 border" style="border-color: var(--gh-border) !important;">
+                  <div class="font-serif fs-3 fw-bold" style="color: var(--gh-plum); line-height: 1;">100%</div>
+                  <small class="fw-medium" style="color: var(--gh-charcoal);">Calm, welcoming &amp; unhurried care</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <span class="eyebrow mb-2">About Glow House</span>
+            <h2 class="section-title mb-3">A warm space where beauty feels effortless</h2>
+            <p style="color: var(--gh-muted);">
+              Founded with a simple belief—that self-care should feel peaceful, never rushed—Glow House brings together skilled hair stylists, detail-obsessed nail artists, and soft-glam makeup specialists under one serene roof.
+            </p>
+            <p style="color: var(--gh-muted);">
+              Whether you are preparing for a milestone celebration or refreshing your everyday look, we prioritize clean techniques, healthy natural bases, and transparent pricing.
+            </p>
+            <div class="row g-3 pt-2">
+              <div class="col-sm-6">
+                <div class="d-flex gap-3 align-items-start">
+                  <i class="bi bi-heart fs-4" style="color: var(--gh-plum);"></i>
+                  <div>
+                    <h6 class="fw-bold mb-1">Tailored Consultations</h6>
+                    <small style="color: var(--gh-muted);">Every appointment begins with listening to your goals.</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="d-flex gap-3 align-items-start">
+                  <i class="bi bi-gem fs-4" style="color: var(--gh-plum);"></i>
+                  <div>
+                    <h6 class="fw-bold mb-1">Curated Products</h6>
+                    <small style="color: var(--gh-muted);">Salon-grade formulas chosen for longevity and comfort.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <button class="btn btn-outline-plum" data-route="team">Meet Our Team</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="bg-blush-soft py-5 border-top border-bottom" style="border-color: var(--gh-border) !important;">
+        <div class="container py-lg-4">
+          <div class="text-center max-w-lg mx-auto mb-5">
+            <span class="eyebrow mb-2">Kind Words</span>
+            <h2 class="section-title mb-2">Loved by our guests</h2>
+            <span class="badge-editable">Sample Reviews — Editable</span>
+          </div>
+          <div class="row g-4" id="home-reviews">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Preview -->
+      <div class="container py-5 my-lg-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+          <div>
+            <span class="eyebrow mb-2">Lookbook Preview</span>
+            <h2 class="section-title mb-0">Recent looks from the studio</h2>
+          </div>
+          <button class="btn btn-outline-plum align-self-start" data-route="gallery">
+            Open Full Gallery <i class="bi bi-images ms-1"></i>
+          </button>
+        </div>
+        <div class="row g-3 g-md-4" id="home-gallery-preview">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICES VIEW -->
+    <section id="view-services" class="spa-view" aria-labelledby="services-heading">
+      <div class="bg-blush-tint border-bottom py-5" style="border-color: var(--gh-border) !important;">
+        <div class="container text-center py-lg-3">
+          <span class="eyebrow mb-2">Service Menu</span>
+          <h1 id="services-heading" class="section-title mb-3">Hair, Nails &amp; Makeup</h1>
+          <p class="mx-auto mb-3" style="max-width: 620px; color: var(--gh-muted);">
+            Browse our full menu below. Click any service to jump straight to booking with your selection pre-filled.
+          </p>
+          <span class="badge-editable">All prices &amp; durations are editable sample placeholders</span>
+        </div>
+      </div>
+
+      <div class="container py-5">
+        <!-- Category Pills -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" role="tablist" aria-label="Service categories">
+          <button class="gh-pill-btn active" data-service-filter="All">All Services</button>
+          <button class="gh-pill-btn" data-service-filter="Hair"><i class="bi bi-scissors me-1"></i> Hair</button>
+          <button class="gh-pill-btn" data-service-filter="Nails"><i class="bi bi-hand-index-thumb me-1"></i> Nails</button>
+          <button class="gh-pill-btn" data-service-filter="Makeup"><i class="bi bi-brush me-1"></i> Makeup</button>
+        </div>
+
+        <div id="services-container" class="vstack gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR TEAM VIEW -->
+    <section id="view-team" class="spa-view" aria-labelledby="team-heading">
+      <div class="bg-blush-tint border-bottom py-5" style="border-color: var(--gh-border) !important;">
+        <div class="container text-center py-lg-3">
+          <span class="eyebrow mb-2">Beauty Professionals</span>
+          <h1 id="team-heading" class="section-title mb-3">Meet the Glow House Team</h1>
+          <p class="mx-auto mb-3" style="max-width: 620px; color: var(--gh-muted);">
+            Experienced, warm, and detail-focused specialists ready to bring your vision to life.
+          </p>
+          <span class="badge-editable">Sample staff profiles &amp; schedules — Editable</span>
+        </div>
+      </div>
+
+      <div class="container py-5">
+        <div class="row g-4" id="team-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALLERY VIEW -->
+    <section id="view-gallery" class="spa-view" aria-labelledby="gallery-heading">
+      <div class="bg-blush-tint border-bottom py-5" style="border-color: var(--gh-border) !important;">
+        <div class="container text-center py-lg-3">
+          <span class="eyebrow mb-2">Portfolio</span>
+          <h1 id="gallery-heading" class="section-title mb-3">Beauty Gallery</h1>
+          <p class="mx-auto mb-0" style="max-width: 600px; color: var(--gh-muted);">
+            Explore curated examples of hairstyles, nail designs, and makeup finishes. Tap any image to view details.
+          </p>
+        </div>
+      </div>
+
+      <div class="container py-5">
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" role="tablist" aria-label="Gallery filters">
+          <button class="gh-pill-btn active" data-gallery-filter="All">All Looks</button>
+          <button class="gh-pill-btn" data-gallery-filter="Hair">Hairstyles</button>
+          <button class="gh-pill-btn" data-gallery-filter="Nails">Nail Designs</button>
+          <button class="gh-pill-btn" data-gallery-filter="Makeup">Makeup Looks</button>
+        </div>
+
+        <div class="row g-4" id="gallery-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BOOK AN APPOINTMENT VIEW -->
+    <section id="view-book" class="spa-view" aria-labelledby="book-heading">
+      <div class="bg-blush-tint border-bottom py-4 py-lg-5" style="border-color: var(--gh-border) !important;">
+        <div class="container text-center">
+          <span class="eyebrow mb-2">Online Booking</span>
+          <h1 id="book-heading" class="section-title mb-2">Book an appointment</h1>
+          <p class="mx-auto mb-2" style="max-width: 600px; color: var(--gh-muted);">
+            Reserve your visit in under two minutes. Review your live summary and policies before confirming.
+          </p>
+          <span class="badge-editable">Demonstration booking flow — sample availability</span>
+        </div>
+      </div>
+
+      <div class="container py-5">
+        <!-- Booking Form Container -->
+        <div id="booking-flow-wrap" class="row g-4 g-lg-5 align-items-start">
+          <!-- Left: Form Steps -->
+          <div class="col-lg-7">
+            <form id="booking-form" novalidate>
+              <!-- Step 1: Service & Add-ons -->
+              <div class="gh-card-static p-4 p-md-4 mb-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <span class="badge-blush">Step 1</span>
+                  <h2 class="h4 mb-0 fw-bold">Choose your service</h2>
+                </div>
+
+                <label for="book-service" class="form-label fw-semibold small">Primary Service *</label>
+                <select id="book-service" class="form-select mb-3" required>
+                  <!-- Populated by JS -->
+                </select>
+                <div class="invalid-feedback mb-3">Please select a service.</div>
+
+                <div id="book-addons-wrap" class="pt-2 border-top" style="border-color: var(--gh-border) !important;">
+                  <div class="small fw-semibold mb-2">Optional Add-ons</div>
+                  <div id="book-addons-list" class="row g-2">
+                    <!-- Populated by JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2: Professional -->
+              <div class="gh-card-static p-4 p-md-4 mb-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <span class="badge-blush">Step 2</span>
+                  <h2 class="h4 mb-0 fw-bold">Select a professional</h2>
+                </div>
+                <label for="book-staff" class="form-label fw-semibold small">Preferred Specialist</label>
+                <select id="book-staff" class="form-select">
+                  <!-- Populated by JS -->
+                </select>
+                <small class="d-block mt-2" style="color: var(--gh-muted);">Choose "First Available" for the quickest appointment match.</small>
+              </div>
+
+              <!-- Step 3: Date & Time -->
+              <div class="gh-card-static p-4 p-md-4 mb-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <span class="badge-blush">Step 3</span>
+                  <h2 class="h4 mb-0 fw-bold">Pick date &amp; time</h2>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-5">
+                    <label for="book-date" class="form-label fw-semibold small">Preferred Date *</label>
+                    <input type="date" id="book-date" class="form-control" required />
+                    <div class="invalid-feedback">Please select an appointment date.</div>
+                  </div>
+                  <div class="col-md-7">
+                    <label class="form-label fw-semibold small">Available Sample Time Slots *</label>
+                    <div class="row g-2" id="time-slots-grid">
+                      <!-- Populated by JS -->
+                    </div>
+                    <input type="hidden" id="book-time" required />
+                    <div id="time-error" class="text-danger small mt-2 d-none">Please choose a time slot.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4: Client Details -->
+              <div class="gh-card-static p-4 p-md-4 mb-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                  <span class="badge-blush">Step 4</span>
+                  <h2 class="h4 mb-0 fw-bold">Your details</h2>
+                </div>
+                <div class="row g-3">
+                  <div class="col-12">
+                    <label for="book-name" class="form-label fw-semibold small">Full Name *</label>
+                    <input type="text" id="book-name" class="form-control" placeholder="e.g., Amara Okafor" required />
+                    <div class="invalid-feedback">Please enter your name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="book-phone" class="form-label fw-semibold small">Phone Number *</label>
+                    <input type="tel" id="book-phone" class="form-control" placeholder="+234 800 000 0000" required />
+                    <div class="invalid-feedback">Please enter a valid phone number.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="book-email" class="form-label fw-semibold small">Email Address *</label>
+                    <input type="email" id="book-email" class="form-control" placeholder="you@example.com" required />
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="book-notes" class="form-label fw-semibold small">Notes / Style Inspiration (Optional)</label>
+                    <textarea id="book-notes" class="form-control" rows="2" placeholder="Share hair length, nail shape, allergies, or event details..."></textarea>
+                  </div>
+                  <div class="col-12 pt-1">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="book-reminder" checked />
+                      <label class="form-check-label small" for="book-reminder">
+                        Send me appointment reminders (Email / SMS / WhatsApp — 24h &amp; 2h before)
+                      </label>
+                    </div>
+                    <div class="form-check mt-2">
+                      <input class="form-check-input" type="checkbox" id="book-policy" required />
+                      <label class="form-check-label small" for="book-policy">
+                        I have reviewed and agree to the editable deposit &amp; cancellation policy. *
+                      </label>
+                      <div class="invalid-feedback">Please accept the booking policy to continue.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-plum btn-lg w-100 py-3">
+                <i class="bi bi-check2-circle me-2"></i>Confirm Appointment Request
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Sticky Booking Summary + Policy -->
+          <div class="col-lg-5">
+            <div class="position-lg-sticky" style="top: 5.5rem;">
+              <div class="gh-card-static p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom" style="border-color: var(--gh-border) !important;">
+                  <h3 class="h4 mb-0 fw-bold">Booking Summary</h3>
+                  <span class="badge-editable">Sample Pricing</span>
+                </div>
+
+                <div class="vstack gap-2 small mb-3">
+                  <div class="d-flex justify-content-between gap-2">
+                    <span style="color: var(--gh-muted);">Service</span>
+                    <span class="fw-semibold text-end" id="sum-service">—</span>
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span style="color: var(--gh-muted);">Duration</span>
+                    <span class="fw-semibold" id="sum-duration">—</span>
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span style="color: var(--gh-muted);">Add-ons</span>
+                    <span class="fw-semibold text-end" id="sum-addons">None</span>
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span style="color: var(--gh-muted);">Specialist</span>
+                    <span class="fw-semibold text-end" id="sum-staff">First Available</span>
+                  </div>
+                  <div class="d-flex justify-content-between gap-2">
+                    <span style="color: var(--gh-muted);">Date &amp; Time</span>
+                    <span class="fw-semibold text-end" id="sum-datetime">Not selected</span>
+                  </div>
+                </div>
+
+                <div class="bg-blush-soft p-3 rounded-3 mb-3">
+                  <div class="d-flex justify-content-between align-items-baseline">
+                    <span class="fw-semibold">Estimated Total</span>
+                    <span class="font-serif fs-3 fw-bold" style="color: var(--gh-plum);" id="sum-total">$0</span>
+                  </div>
+                  <div class="d-flex justify-content-between small mt-1" style="color: var(--gh-muted);">
+                    <span>Suggested Deposit (30% sample)</span>
+                    <span class="fw-semibold" id="sum-deposit">$0</span>
+                  </div>
+                </div>
+
+                <small class="d-block" style="color: var(--gh-muted);">
+                  <i class="bi bi-bell me-1" style="color: var(--gh-plum);"></i>
+                  Reminders: <span id="sum-reminder" class="fw-semibold">Enabled</span>
+                </small>
+              </div>
+
+              <!-- Editable Deposit & Cancellation Policy -->
+              <div class="accordion mb-4" id="policyAccordion">
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePolicy" aria-expanded="false" aria-controls="collapsePolicy">
+                      <i class="bi bi-shield-check me-2" style="color: var(--gh-plum);"></i> Deposit &amp; Cancellation Policy
+                    </button>
+                  </h2>
+                  <div id="collapsePolicy" class="accordion-collapse collapse" data-bs-parent="#policyAccordion">
+                    <div class="accordion-body small" style="color: var(--gh-muted);" id="policy-content">
+                      <!-- Populated by JS -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Developer Integration Note -->
+              <div class="p-3 rounded-4 border" style="background-color: #fff; border-style: dashed !important; border-color: var(--gh-border) !important;">
+                <div class="small fw-bold mb-1" style="color: var(--gh-plum);">
+                  <i class="bi bi-code-slash me-1"></i> Live Integration Note
+                </div>
+                <p class="mb-0" style="font-size: 0.8rem; color: var(--gh-muted);">
+                  This frontend includes a complete working demo flow. To go live with real payments and automated reminders, connect:
+                  <strong>(1)</strong> a scheduling API (e.g., Calendly, Square, Fresha, or custom database),
+                  <strong>(2)</strong> a payment gateway for deposits (e.g., Paystack, Flutterwave, or Stripe), and
+                  <strong>(3)</strong> messaging via WhatsApp Business API, Twilio (SMS), or Resend/SendGrid (Email).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Confirmation Screen (Hidden until submit) -->
+        <div id="booking-confirmation" class="d-none">
+          <div class="gh-card-static p-4 p-md-5 mx-auto text-center" style="max-width: 680px;">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-blush-soft mb-3" style="width: 72px; height: 72px;">
+              <i class="bi bi-check-lg fs-1" style="color: var(--gh-plum);"></i>
+            </div>
+            <span class="eyebrow justify-content-center mb-2">Demo Booking Confirmed</span>
+            <h2 class="section-title mb-2">We can't wait to welcome you!</h2>
+            <p style="color: var(--gh-muted);" class="mb-4">
+              Your appointment request has been recorded. Your reference code is
+              <strong id="conf-ref" style="color: var(--gh-plum);">GH-000000</strong>.
+            </p>
+
+            <div class="bg-blush-tint rounded-4 p-4 text-start mb-4 border" style="border-color: var(--gh-border) !important;" id="conf-details">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3 no-print">
+              <button type="button" class="btn btn-outline-plum" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Print / Save Summary
+              </button>
+              <button type="button" class="btn btn-plum" id="book-another-btn">
+                Book Another Appointment
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & FAQS VIEW -->
+    <section id="view-contact" class="spa-view" aria-labelledby="contact-heading">
+      <div class="bg-blush-tint border-bottom py-5" style="border-color: var(--gh-border) !important;">
+        <div class="container text-center py-lg-3">
+          <span class="eyebrow mb-2">Get In Touch</span>
+          <h1 id="contact-heading" class="section-title mb-3">Contact &amp; FAQs</h1>
+          <p class="mx-auto mb-3" style="max-width: 620px; color: var(--gh-muted);">
+            Have a question before booking? Reach out to our studio team or browse common questions below.
+          </p>
+          <span class="badge-editable">[Editable Placeholder] Business details below are easy to update</span>
+        </div>
+      </div>
+
+      <div class="container py-5">
+        <div class="row g-4 g-lg-5">
+          <!-- Contact Info Cards -->
+          <div class="col-lg-5">
+            <div class="vstack gap-3" id="contact-cards">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Contact Inquiry Form -->
+          <div class="col-lg-7">
+            <div class="gh-card-static p-4 p-md-5 h-100">
+              <h2 class="h3 fw-bold mb-2">Send a quick message</h2>
+              <p class="small mb-4" style="color: var(--gh-muted);">Ask about bridal packages, group bookings, or hair consultations.</p>
+
+              <form id="contact-form" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="c-name" class="form-label fw-semibold small">Name *</label>
+                    <input type="text" id="c-name" class="form-control" placeholder="Your name" required />
+                    <div class="invalid-feedback">Please enter your name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="c-email" class="form-label fw-semibold small">Email *</label>
+                    <input type="email" id="c-email" class="form-control" placeholder="you@example.com" required />
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="c-subject" class="form-label fw-semibold small">Topic</label>
+                    <select id="c-subject" class="form-select">
+                      <option>General Inquiry</option>
+                      <option>Hair Services &amp; Color</option>
+                      <option>Nail Art &amp; Care</option>
+                      <option>Bridal &amp; Event Makeup</option>
+                      <option>Rescheduling / Policy Question</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="c-message" class="form-label fw-semibold small">Message *</label>
+                    <textarea id="c-message" class="form-control" rows="4" placeholder="How can we help you?" required></textarea>
+                    <div class="invalid-feedback">Please enter your message.</div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-plum px-4">
+                      <i class="bi bi-send me-1"></i> Send Message
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="contact-success" class="alert mt-4 mb-0 d-none rounded-3" style="background-color: var(--gh-blush); color: var(--gh-plum); border-color: var(--gh-border);">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <strong>Message received (demo)!</strong> In the live site, connect this form to Formspree, EmailJS, or your backend API.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQs Accordion -->
+        <div class="mt-5 pt-lg-4">
+          <div class="text-center mb-4">
+            <span class="eyebrow mb-2">Good To Know</span>
+            <h2 class="section-title mb-0">Frequently Asked Questions</h2>
+          </div>
+          <div class="mx-auto" style="max-width: 820px;">
+            <div class="accordion" id="faqAccordion">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+  <footer class="gh-footer pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom" style="border-color: rgba(250, 247, 242, 0.12) !important;">
+        <div class="col-lg-4">
+          <div class="font-serif fs-2 fw-bold text-white mb-2">
+            <i class="bi bi-stars me-1" style="color: var(--gh-blush);"></i> Glow House
+          </div>
+          <p class="small mb-3" style="color: rgba(250, 247, 242, 0.72);">
+            A warm, modern beauty sanctuary specializing in hair styling, luxury nail care, and luminous makeup.
+          </p>
+          <button class="btn btn-sm px-3 rounded-pill" style="background-color: var(--gh-blush); color: var(--gh-plum); font-weight: 600;" data-route="book">
+            Book an appointment
+          </button>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-white fw-semibold mb-3">Explore</h6>
+          <ul class="list-unstyled small vstack gap-2 mb-0">
+            <li><a href="#home" data-route="home">Home</a></li>
+            <li><a href="#services" data-route="services">Services</a></li>
+            <li><a href="#team" data-route="team">Our Team</a></li>
+            <li><a href="#gallery" data-route="gallery">Gallery</a></li>
+            <li><a href="#contact" data-route="contact">Contact &amp; FAQs</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white fw-semibold mb-3">Opening Hours <small class="opacity-50">(Editable)</small></h6>
+          <ul class="list-unstyled small vstack gap-1 mb-0" style="color: rgba(250, 247, 242, 0.75);">
+            <li>Tue – Fri: 9:00 AM – 7:00 PM</li>
+            <li>Saturday: 8:30 AM – 6:30 PM</li>
+            <li>Sunday: 11:00 AM – 5:00 PM</li>
+            <li>Monday: Closed</li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="text-white fw-semibold mb-3">Visit Us <small class="opacity-50">(Placeholder)</small></h6>
+          <p class="small mb-2" style="color: rgba(250, 247, 242, 0.75);">
+            123 Blossom Avenue, Victoria Island<br />Lagos, Nigeria [Editable Address]
+          </p>
+          <div class="d-flex gap-3 fs-5 mt-3">
+            <a href="#" aria-label="Instagram" onclick="event.preventDefault();"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="TikTok" onclick="event.preventDefault();"><i class="bi bi-tiktok"></i></a>
+            <a href="#" aria-label="WhatsApp" onclick="event.preventDefault();"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" aria-label="Pinterest" onclick="event.preventDefault();"><i class="bi bi-pinterest"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-3 small" style="color: rgba(250, 247, 242, 0.55);">
+        <span>&copy; <span id="year-now"></span> Glow House. All rights reserved.</span>
+        <span>Crafted with editable sample data for easy customization.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       GALLERY LIGHTBOX MODAL
+       ========================================= -->
+  <div class="modal fade" id="lightboxModal" tabindex="-1" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 rounded-4 overflow-hidden" style="background-color: var(--gh-ivory);">
+        <div class="modal-header border-0 pb-2">
+          <div>
+            <span class="badge-blush mb-1 d-inline-block" id="lightboxCategory">Hair</span>
+            <h5 class="modal-title font-serif fs-3 fw-bold" id="lightboxTitle">Look Title</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body pt-0">
+          <img id="lightboxImg" src="" alt="" class="img-fluid w-100 rounded-4 mb-3" style="max-height: 62vh; object-fit: cover;" />
+          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+            <p class="mb-0 small" style="color: var(--gh-muted);" id="lightboxCaption"></p>
+            <button class="btn btn-plum btn-sm px-3" id="lightboxBookBtn">Book Similar Look</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       SALON_DATA — SINGLE SOURCE OF TRUTH (EDIT EVERYTHING HERE)
+       Replace sample prices, staff, gallery photos, policies & contact info.
+       ========================================================================= */
+    const SALON_DATA = {
+      brandName: "Glow House",
+      currency: "$", // Change to "₦", "£", or "€" and adjust prices below
+
+      seo: {
+        home: {
+          title: "Glow House | Hair, Nails & Makeup Studio",
+          description: "Glow House is a warm, modern beauty salon specializing in hair styling, luxury nail care, and editorial makeup. Book your appointment online."
+        },
+        services: {
+          title: "Services & Pricing | Glow House",
+          description: "Explore Glow House hair, nail, and makeup treatments with sample prices, durations, and optional add-ons."
+        },
+        team: {
+          title: "Our Team | Glow House Beauty Specialists",
+          description: "Meet the Glow House stylists, nail artists, and makeup professionals and book directly with your favorite specialist."
+        },
+        gallery: {
+          title: "Beauty Gallery & Lookbook | Glow House",
+          description: "Browse curated hairstyles, nail designs, and makeup finishes created in our warm, modern studio."
+        },
+        book: {
+          title: "Book an Appointment | Glow House",
+          description: "Schedule your hair, nail, or makeup visit online with instant booking summary and reminder options."
+        },
+        contact: {
+          title: "Contact & FAQs | Glow House",
+          description: "Find Glow House address, opening hours, WhatsApp link, contact form, and answers to frequently asked questions."
+        }
+      },
+
+      services: [
+        // HAIR
+        {
+          id: "hair-silk-press",
+          category: "Hair",
+          name: "Signature Silk Press & Trim",
+          description: "Nourishing cleanse, steam hydration mask, smooth silk press finish, and precision dusting trim.",
+          price: 85,
+          duration: "90 mins",
+          featured: true,
+          image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
+          addOns: [
+            { id: "deep-cond", name: "Deep Protein/Moisture Treatment", price: 20 },
+            { id: "scalp-detox", name: "Soothing Scalp Detox", price: 15 }
+          ]
+        },
+        {
+          id: "hair-soft-waves",
+          category: "Hair",
+          name: "Blowout & Soft Glam Waves",
+          description: "Bouncy round-brush blowout styled into soft, brushed-out editorial waves that last for days.",
+          price: 65,
+          duration: "60 mins",
+          featured: false,
+          addOns: [
+            { id: "gloss-rinse", name: "High-Shine Gloss Rinse", price: 25 },
+            { id: "ext-blend", name: "Clip-In Extension Blend", price: 20 }
+          ]
+        },
+        {
+          id: "hair-braids",
+          category: "Hair",
+          name: "Knotless Braids (Mid-Back)",
+          description: "Lightweight, tension-free knotless braids parted neatly with scalp-soothing finishing oil.",
+          price: 160,
+          duration: "4 hrs",
+          featured: false,
+          addOns: [
+            { id: "boho-curls", name: "Boho Curl Ends", price: 35 },
+            { id: "wash-prep", name: "Shampoo & Blow-Dry Prep", price: 30 }
+          ]
+        },
+        // NAILS
+        {
+          id: "nails-biab",
+          category: "Nails",
+          name: "Builder Gel (BIAB) Manicure",
+          description: "Structured builder gel overlay to strengthen natural nails, finished with cuticle care and nude polish.",
+          price: 55,
+          duration: "75 mins",
+          featured: true,
+          image: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80",
+          addOns: [
+            { id: "french-tip", name: "Minimalist French Tip", price: 12 },
+            { id: "chrome-finish", name: "Glazed Chrome Finish", price: 15 },
+            { id: "gel-removal", name: "Previous Gel Removal", price: 10 }
+          ]
+        },
+        {
+          id: "nails-pedi",
+          category: "Nails",
+          name: "Spa Gel Pedicure",
+          description: "Warm aromatic soak, exfoliating scrub, gentle callus smoothing, relaxing massage, and gel color.",
+          price: 60,
+          duration: "60 mins",
+          featured: false,
+          addOns: [
+            { id: "paraffin", name: "Warm Paraffin Moisture Wrap", price: 18 },
+            { id: "nail-art-2", name: "Accent Nail Art (2 nails)", price: 10 }
+          ]
+        },
+        // MAKEUP
+        {
+          id: "makeup-soft-glam",
+          category: "Makeup",
+          name: "Soft Glam Makeup",
+          description: "Luminous, skin-like complexion prep, subtle sculpted eyes, wispy lashes, and long-wear satin lip.",
+          price: 90,
+          duration: "60 mins",
+          featured: true,
+          image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80",
+          addOns: [
+            { id: "mink-lashes", name: "Luxury Individual Lashes", price: 15 },
+            { id: "touchup-kit", name: "Mini Lip & Powder Touch-Up Kit", price: 20 }
+          ]
+        },
+        {
+          id: "makeup-bridal",
+          category: "Makeup",
+          name: "Bridal / Occasion Full Glam",
+          description: "Camera-ready, humidity-resistant glam tailored to your outfit, lighting, and personal comfort.",
+          price: 150,
+          duration: "90 mins",
+          featured: false,
+          addOns: [
+            { id: "glow-body", name: "Collarbone & Shoulder Body Glow", price: 15 },
+            { id: "trial-consult", name: "Pre-Event Shade Consultation", price: 30 }
+          ]
+        }
+      ],
+
+      team: [
+        {
+          id: "staff-amara",
+          name: "Amara Nwosu",
+          role: "Lead Hair Stylist",
+          specialties: ["Silk Presses", "Healthy Hair", "Protective Styles"],
+          bio: "With 8+ years specializing in textured and sleek finishes, Amara focuses on shine, movement, and long-term hair health.",
+          availability: "Tue – Sat • 9:00 AM – 6:00 PM",
+          image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: "staff-tara",
+          name: "Tara Bello",
+          role: "Senior Nail Artist",
+          specialties: ["Builder Gel", "French Tips", "Spa Pedicures"],
+          bio: "Known for ultra-clean cuticles and timeless minimalist nail art, Tara crafts durable manicures designed for everyday elegance.",
+          availability: "Wed – Sun • 10:00 AM – 6:30 PM",
+          image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: "staff-chloe",
+          name: "Chloe Adeyemi",
+          role: "Makeup Artist",
+          specialties: ["Soft Glam", "Bridal Beauty", "Editorial Skin"],
+          bio: "Chloe creates radiant, breathable looks that enhance natural features and photograph effortlessly in every light.",
+          availability: "Tue, Thu – Sun • 9:30 AM – 7:00 PM",
+          image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=80"
+        }
+      ],
+
+      gallery: [
+        {
+          id: "gal-1",
+          category: "Hair",
+          title: "Glossy Silk Blowout",
+          caption: "Healthy shine and movement finished with lightweight serum.",
+          image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: "gal-2",
+          category: "Nails",
+          title: "Sheer Blush BIAB Set",
+          caption: "Natural builder gel overlay in a warm rose-ivory tint.",
+          image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: "gal-3",
+          category: "Makeup",
+          title: "Luminous Soft Glam",
+          caption: "Dewy skin prep, soft plum-brown eye definition, and satin nude lip.",
+          image: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: "gal-4",
+          category: "Hair",
+          title: "Editorial Soft Waves",
+          caption: "Classic brushed-out waves tailored for evening events.",
+          image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: "gal-5",
+          category: "Nails",
+          title: "Minimalist Manicure",
+          caption: "Refined almond shaping with glossy protective top coat.",
+          image: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80"
+        },
+        {
+          id: "gal-6",
+          category: "Makeup",
+          title: "Golden Hour Event Glam",
+          caption: "Warm bronzed cheeks and long-wear radiant complexion.",
+          image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=700&q=80"
+        }
+      ],
+
+      reviews: [
+        {
+          name: "Damilola K.",
+          service: "Silk Press & Trim",
+          quote: "The calmest salon experience I’ve had. My hair felt so soft, healthy, and bouncy without feeling weighed down."
+        },
+        {
+          name: "Sade O.",
+          service: "Builder Gel Manicure",
+          quote: "Tara’s cuticle work is unreal. My blush BIAB set lasted over three weeks with zero lifting or chipping."
+        },
+        {
+          name: "Zainab M.",
+          service: "Soft Glam Makeup",
+          quote: "Chloe nailed the exact luminous, skin-like finish I wanted. I felt like myself—just effortlessly elevated."
+        }
+      ],
+
+      sampleTimeSlots: [
+        "09:30 AM", "10:30 AM", "12:00 PM",
+        "01:30 PM", "03:00 PM", "04:30 PM"
+      ],
+
+      policy: {
+        deposit: "A 30% editable sample deposit is recommended to secure your appointment slot and goes toward your final total.",
+        cancellation: "Reschedule or cancel free of charge up to 24 hours before your appointment. Cancellations within 24 hours may forfeit the deposit.",
+        lateArrival: "We hold a 15-minute grace period. After 15 minutes, we may need to adjust your service or reschedule to respect the next guest."
+      },
+
+      contact: {
+        address: "123 Blossom Avenue, Victoria Island, Lagos, Nigeria [Editable Placeholder]",
+        hours: "Tue–Fri: 9:00 AM–7:00 PM | Sat: 8:30 AM–6:30 PM | Sun: 11:00 AM–5:00 PM | Mon: Closed",
+        phone: "+234 800 000 0000 [Editable]",
+        email: "hello@glowhouse.example [Editable]",
+        whatsapp: "https://wa.me/2348000000000"
+      },
+
+      faqs: [
+        {
+          q: "How far in advance should I book?",
+          a: "We recommend booking 3–7 days ahead for weekday visits and 2+ weeks in advance for weekends, holidays, or bridal makeup."
+        },
+        {
+          q: "Is a deposit required to confirm my appointment?",
+          a: "In this editable policy, a 30% sample deposit secures your slot and is deducted from your balance on the day of your visit. Adjust this percentage in SALON_DATA."
+        },
+        {
+          q: "What if I need to reschedule or cancel?",
+          a: "You can reschedule free of charge up to 24 hours prior to your scheduled time by contacting us via WhatsApp, phone, or email."
+        },
+        {
+          q: "How should I prepare for my appointment?",
+          a: "For makeup, please arrive with a clean, moisturized face. For braids or silk presses, note whether you'd like shampoo prep added to your service."
+        },
+        {
+          q: "What if I have product sensitivities or allergies?",
+          a: "Let us know in the booking notes box! We are happy to perform patch tests and tailor products for sensitive skin or scalps."
+        }
+      ]
+    };
+
+    /* =========================================================================
+       STATE & ROUTING
+       ========================================================================= */
+    const state = {
+      activeRoute: "home",
+      selectedServiceId: SALON_DATA.services[0].id,
+      selectedAddOnIds: [],
+      selectedStaffId: "any",
+      selectedTime: ""
+    };
+
+    function formatPrice(amount) {
+      return `${SALON_DATA.currency}${Number(amount).toLocaleString()}`;
+    }
+
+    function navigateTo(route, preselect = {}) {
+      const validRoutes = ["home", "services", "team", "gallery", "book", "contact"];
+      const target = validRoutes.includes(route) ? route : "home";
+      state.activeRoute = target;
+
+      // Update active view
+      document.querySelectorAll(".spa-view").forEach(el => el.classList.remove("active"));
+      document.getElementById(`view-${target}`).classList.add("active");
+
+      // Update nav active link
+      document.querySelectorAll(".gh-nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.route === target);
+      });
+
+      // Update SEO title & meta description dynamically
+      const seo = SALON_DATA.seo[target] || SALON_DATA.seo.home;
+      document.title = seo.title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", seo.description);
+
+      // Collapse mobile navbar if open
+      const navCollapse = document.getElementById("mainNav");
+      if (navCollapse.classList.contains("show")) {
+        bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+      }
+
+      // Optional pre-selections when navigating to Booking
+      if (target === "book") {
+        if (preselect.serviceId) {
+          state.selectedServiceId = preselect.serviceId;
+          state.selectedAddOnIds = [];
+          document.getElementById("book-service").value = preselect.serviceId;
+          renderBookingAddOns();
+        }
+        if (preselect.staffId) {
+          state.selectedStaffId = preselect.staffId;
+          document.getElementById("book-staff").value = preselect.staffId;
+        }
+        document.getElementById("booking-flow-wrap").classList.remove("d-none");
+        document.getElementById("booking-confirmation").classList.add("d-none");
+        updateBookingSummary();
+      }
+
+      window.location.hash = target;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       RENDERERS
+       ========================================================================= */
+    function renderHome() {
+      // Featured services (1 from each category)
+      const featured = SALON_DATA.services.filter(s => s.featured);
+      document.getElementById("home-featured-services").innerHTML = featured.map(s => `
+        <div class="col-md-4">
+          <article class="gh-card h-100 d-flex flex-column">
+            <img src="${s.image}" alt="${s.name}" class="img-editorial" style="height: 230px;"
+              onerror="this.src='https://placehold.co/600x420/F2DFE0/4A2545?text=${encodeURIComponent(s.category)}';" />
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge-blush">${s.category}</span>
+                <span class="fw-bold" style="color: var(--gh-plum);">${formatPrice(s.price)}</span>
+              </div>
+              <h3 class="h4 fw-bold mb-2">${s.name}</h3>
+              <p class="small flex-grow-1 mb-3" style="color: var(--gh-muted);">${s.description}</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top" style="border-color: var(--gh-border) !important;">
+                <small style="color: var(--gh-muted);"><i class="bi bi-clock me-1"></i>${s.duration}</small>
+                <button class="btn btn-plum btn-sm px-3" data-book-service="${s.id}">Book Now</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      `).join("");
+
+      // Reviews
+      document.getElementById("home-reviews").innerHTML = SALON_DATA.reviews.map(r => `
+        <div class="col-md-4">
+          <div class="gh-card-static p-4 h-100 d-flex flex-column">
+            <div class="text-warning mb-2" aria-label="5 out of 5 stars">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            </div>
+            <p class="fst-italic flex-grow-1 mb-3" style="color: var(--gh-charcoal);">“${r.quote}”</p>
+            <div>
+              <div class="fw-bold">${r.name}</div>
+              <small style="color: var(--gh-muted);">${r.service}</small>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // Gallery preview (first 4)
+      document.getElementById("home-gallery-preview").innerHTML = SALON_DATA.gallery.slice(0, 4).map(item => `
+        <div class="col-6 col-lg-3">
+          <div class="gallery-tile" data-gallery-id="${item.id}" role="button" tabindex="0" aria-label="View ${item.title}">
+            <img src="${item.image}" alt="${item.title}"
+              onerror="this.src='https://placehold.co/500x625/F2DFE0/4A2545?text=${encodeURIComponent(item.category)}';" />
+            <div class="gallery-overlay">
+              <span class="small text-uppercase fw-semibold opacity-75">${item.category}</span>
+              <span class="font-serif fs-5 fw-bold">${item.title}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderServices(filter = "All") {
+      const categories = filter === "All" ? ["Hair", "Nails", "Makeup"] : [filter];
+      const html = categories.map(cat => {
+        const items = SALON_DATA.services.filter(s => s.category === cat);
+        return `
+          <div>
+            <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--gh-border) !important;">
+              <h2 class="font-serif fs-2 fw-bold mb-0">${cat}</h2>
+              <span class="badge-blush">${items.length} ${items.length === 1 ? "service" : "services"}</span>
+            </div>
+            <div class="row g-4">
+              ${items.map(s => `
+                <div class="col-md-6">
+                  <div class="gh-card-static p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+                      <div>
+                        <h3 class="h4 fw-bold mb-1">${s.name}</h3>
+                        <small style="color: var(--gh-muted);"><i class="bi bi-clock me-1"></i>${s.duration}</small>
+                      </div>
+                      <div class="font-serif fs-3 fw-bold text-nowrap" style="color: var(--gh-plum);">${formatPrice(s.price)}</div>
+                    </div>
+                    <p class="small mb-3" style="color: var(--gh-muted);">${s.description}</p>
+                    ${s.addOns?.length ? `
+                      <div class="bg-blush-tint rounded-3 p-3 mb-3 mt-auto">
+                        <div class="small fw-semibold mb-1" style="color: var(--gh-plum);">Optional Add-ons:</div>
+                        <ul class="list-unstyled small mb-0 vstack gap-1" style="color: var(--gh-charcoal);">
+                          ${s.addOns.map(a => `<li class="d-flex justify-content-between"><span>+ ${a.name}</span><span class="fw-semibold">${formatPrice(a.price)}</span></li>`).join("")}
+                        </ul>
+                      </div>
+                    ` : ""}
+                    <button class="btn btn-plum w-100 mt-auto" data-book-service="${s.id}">
+                      Book This Service
+                    </button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("services-container").innerHTML = html;
+    }
+
+    function renderTeam() {
+      document.getElementById("team-container").innerHTML = SALON_DATA.team.map(m => `
+        <div class="col-md-6 col-lg-4">
+          <article class="gh-card h-100 d-flex flex-column">
+            <img src="${m.image}" alt="${m.name}, ${m.role}" class="img-editorial" style="height: 320px; object-position: top;"
+              onerror="this.src='https://placehold.co/600x700/F2DFE0/4A2545?text=${encodeURIComponent(m.name)}';" />
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="mb-2">
+                <h2 class="h3 fw-bold mb-0">${m.name}</h2>
+                <div class="small fw-semibold" style="color: var(--gh-plum);">${m.role}</div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-3">
+                ${m.specialties.map(sp => `<span class="badge-blush">${sp}</span>`).join("")}
+              </div>
+              <p class="small flex-grow-1 mb-3" style="color: var(--gh-muted);">${m.bio}</p>
+              <div class="small mb-3 pt-2 border-top" style="border-color: var(--gh-border) !important; color: var(--gh-charcoal);">
+                <i class="bi bi-calendar-week me-1" style="color: var(--gh-plum);"></i> ${m.availability}
+              </div>
+              <button class="btn btn-outline-plum w-100" data-book-staff="${m.id}">
+                Book with ${m.name.split(" ")[0]}
+              </button>
+            </div>
+          </article>
+        </div>
+      `).join("");
+    }
+
+    function renderGallery(filter = "All") {
+      const items = filter === "All" ? SALON_DATA.gallery : SALON_DATA.gallery.filter(g => g.category === filter);
+      document.getElementById("gallery-grid").innerHTML = items.map(item => `
+        <div class="col-6 col-md-4">
+          <div class="gallery-tile" data-gallery-id="${item.id}" role="button" tabindex="0" aria-label="View ${item.title}">
+            <img src="${item.image}" alt="${item.title}"
+              onerror="this.src='https://placehold.co/600x750/F2DFE0/4A2545?text=${encodeURIComponent(item.category)}';" />
+            <div class="gallery-overlay">
+              <span class="small text-uppercase fw-semibold opacity-75">${item.category}</span>
+              <span class="font-serif fs-4 fw-bold">${item.title}</span>
+              <small class="opacity-75 d-none d-sm-block">${item.caption}</small>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function initBookingUI() {
+      // Populate services select
+      document.getElementById("book-service").innerHTML = SALON_DATA.services.map(s => `
+        <option value="${s.id}">${s.category}: ${s.name} — ${formatPrice(s.price)} (${s.duration})</option>
+      `).join("");
+
+      // Populate staff select
+      document.getElementById("book-staff").innerHTML = `
+        <option value="any">First Available Specialist</option>
+        ${SALON_DATA.team.map(m => `<option value="${m.id}">${m.name} (${m.role})</option>`).join("")}
+      `;
+
+      // Default date = tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const iso = tomorrow.toISOString().split("T")[0];
+      const dateInput = document.getElementById("book-date");
+      dateInput.min = new Date().toISOString().split("T")[0];
+      dateInput.value = iso;
+
+      // Render time slots
+      document.getElementById("time-slots-grid").innerHTML = SALON_DATA.sampleTimeSlots.map(slot => `
+        <div class="col-6 col-sm-4">
+          <button type="button" class="time-slot-btn" data-slot="${slot}">${slot}</button>
+        </div>
+      `).join("");
+
+      // Policy text
+      document.getElementById("policy-content").innerHTML = `
+        <p class="mb-2"><strong>Deposit:</strong> ${SALON_DATA.policy.deposit}</p>
+        <p class="mb-2"><strong>Cancellations:</strong> ${SALON_DATA.policy.cancellation}</p>
+        <p class="mb-0"><strong>Late Arrival:</strong> ${SALON_DATA.policy.lateArrival}</p>
+      `;
+
+      renderBookingAddOns();
+      updateBookingSummary();
+    }
+
+    function renderBookingAddOns() {
+      const service = SALON_DATA.services.find(s => s.id === state.selectedServiceId);
+      const wrap = document.getElementById("book-addons-wrap");
+      const list = document.getElementById("book-addons-list");
+
+      if (!service || !service.addOns || !service.addOns.length) {
+        wrap.classList.add("d-none");
+        return;
+      }
+
+      wrap.classList.remove("d-none");
+      list.innerHTML = service.addOns.map(a => `
+        <div class="col-sm-6">
+          <label class="d-flex align-items-center justify-content-between gap-2 p-2 px-3 rounded-3 border w-100" style="cursor: pointer; border-color: var(--gh-border) !important; background-color: var(--gh-ivory);">
+            <span class="d-flex align-items-center gap-2 small">
+              <input type="checkbox" class="form-check-input mt-0 addon-checkbox" value="${a.id}" ${state.selectedAddOnIds.includes(a.id) ? "checked" : ""} />
+              <span>${a.name}</span>
+            </span>
+            <span class="small fw-semibold" style="color: var(--gh-plum);">+${formatPrice(a.price)}</span>
+          </label>
+        </div>
+      `).join("");
+    }
+
+    function updateBookingSummary() {
+      const service = SALON_DATA.services.find(s => s.id === state.selectedServiceId) || SALON_DATA.services[0];
+      const staff = SALON_DATA.team.find(m => m.id === state.selectedStaffId);
+      const selectedAddOns = (service.addOns || []).filter(a => state.selectedAddOnIds.includes(a.id));
+      const addOnsTotal = selectedAddOns.reduce((sum, a) => sum + a.price, 0);
+      const total = service.price + addOnsTotal;
+      const deposit = Math.round(total * 0.3);
+      const dateVal = document.getElementById("book-date").value;
+      const reminderOn = document.getElementById("book-reminder").checked;
+
+      document.getElementById("sum-service").textContent = service.name;
+      document.getElementById("sum-duration").textContent = service.duration;
+      document.getElementById("sum-addons").textContent = selectedAddOns.length ? selectedAddOns.map(a => a.name).join(", ") : "None";
+      document.getElementById("sum-staff").textContent = staff ? staff.name : "First Available";
+      document.getElementById("sum-datetime").textContent = (dateVal && state.selectedTime) ? `${dateVal} at ${state.selectedTime}` : (dateVal ? `${dateVal} (pick time)` : "Not selected");
+      document.getElementById("sum-total").textContent = formatPrice(total);
+      document.getElementById("sum-deposit").textContent = formatPrice(deposit);
+      document.getElementById("sum-reminder").textContent = reminderOn ? "Enabled (Email / SMS / WhatsApp)" : "Off";
+    }
+
+    function renderContactAndFAQs() {
+      const c = SALON_DATA.contact;
+      document.getElementById("contact-cards").innerHTML = `
+        <div class="gh-card-static p-4">
+          <div class="d-flex gap-3">
+            <i class="bi bi-geo-alt fs-4" style="color: var(--gh-plum);"></i>
+            <div>
+              <h5 class="fw-bold mb-1">Studio Address</h5>
+              <p class="small mb-0" style="color: var(--gh-muted);">${c.address}</p>
+            </div>
+          </div>
+        </div>
+        <div class="gh-card-static p-4">
+          <div class="d-flex gap-3">
+            <i class="bi bi-clock fs-4" style="color: var(--gh-plum);"></i>
+            <div>
+              <h5 class="fw-bold mb-1">Opening Hours <span class="badge-editable ms-1">Editable</span></h5>
+              <p class="small mb-0" style="color: var(--gh-muted);">${c.hours}</p>
+            </div>
+          </div>
+        </div>
+        <div class="gh-card-static p-4">
+          <div class="d-flex gap-3">
+            <i class="bi bi-telephone fs-4" style="color: var(--gh-plum);"></i>
+            <div>
+              <h5 class="fw-bold mb-1">Phone &amp; Email</h5>
+              <p class="small mb-1" style="color: var(--gh-muted);">${c.phone}</p>
+              <p class="small mb-3" style="color: var(--gh-muted);">${c.email}</p>
+              <a href="${c.whatsapp}" target="_blank" rel="noopener noreferrer" class="btn btn-plum btn-sm px-3">
+                <i class="bi bi-whatsapp me-1"></i> Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("faqAccordion").innerHTML = SALON_DATA.faqs.map((faq, idx) => `
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button ${idx === 0 ? "" : "collapsed"}" type="button" data-bs-toggle="collapse" data-bs-target="#faq-${idx}" aria-expanded="${idx === 0 ? "true" : "false"}" aria-controls="faq-${idx}">
+              ${faq.q}
+            </button>
+          </h3>
+          <div id="faq-${idx}" class="accordion-collapse collapse ${idx === 0 ? "show" : ""}" data-bs-parent="#faqAccordion">
+            <div class="accordion-body small" style="color: var(--gh-muted);">
+              ${faq.a}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS
+       ========================================================================= */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("year-now").textContent = new Date().getFullYear();
+
+      renderHome();
+      renderServices("All");
+      renderTeam();
+      renderGallery("All");
+      initBookingUI();
+      renderContactAndFAQs();
+
+      // Handle initial hash route
+      const initialHash = window.location.hash.replace("#", "");
+      if (initialHash) navigateTo(initialHash);
+
+      // Global delegated click handlers
+      document.body.addEventListener("click", (e) => {
+        const routeEl = e.target.closest("[data-route]");
+        if (routeEl) {
+          e.preventDefault();
+          navigateTo(routeEl.dataset.route);
+          return;
+        }
+
+        const bookServiceBtn = e.target.closest("[data-book-service]");
+        if (bookServiceBtn) {
+          navigateTo("book", { serviceId: bookServiceBtn.dataset.bookService });
+          return;
+        }
+
+        const bookStaffBtn = e.target.closest("[data-book-staff]");
+        if (bookStaffBtn) {
+          navigateTo("book", { staffId: bookStaffBtn.dataset.bookStaff });
+          return;
+        }
+
+        const serviceFilterBtn = e.target.closest("[data-service-filter]");
+        if (serviceFilterBtn) {
+          document.querySelectorAll("[data-service-filter]").forEach(b => b.classList.remove("active"));
+          serviceFilterBtn.classList.add("active");
+          renderServices(serviceFilterBtn.dataset.serviceFilter);
+          return;
+        }
+
+        const galleryFilterBtn = e.target.closest("[data-gallery-filter]");
+        if (galleryFilterBtn) {
+          document.querySelectorAll("[data-gallery-filter]").forEach(b => b.classList.remove("active"));
+          galleryFilterBtn.classList.add("active");
+          renderGallery(galleryFilterBtn.dataset.galleryFilter);
+          return;
+        }
+
+        const slotBtn = e.target.closest("[data-slot]");
+        if (slotBtn) {
+          document.querySelectorAll(".time-slot-btn").forEach(b => b.classList.remove("selected"));
+          slotBtn.classList.add("selected");
+          state.selectedTime = slotBtn.dataset.slot;
+          document.getElementById("book-time").value = state.selectedTime;
+          document.getElementById("time-error").classList.add("d-none");
+          updateBookingSummary();
+          return;
+        }
+
+        const galleryTile = e.target.closest("[data-gallery-id]");
+        if (galleryTile) {
+          const item = SALON_DATA.gallery.find(g => g.id === galleryTile.dataset.galleryId);
+          if (item) {
+            document.getElementById("lightboxCategory").textContent = item.category;
+            document.getElementById("lightboxTitle").textContent = item.title;
+            document.getElementById("lightboxImg").src = item.image;
+            document.getElementById("lightboxImg").alt = item.title;
+            document.getElementById("lightboxCaption").textContent = item.caption;
+            const matchService = SALON_DATA.services.find(s => s.category === item.category);
+            document.getElementById("lightboxBookBtn").onclick = () => {
+              bootstrap.Modal.getInstance(document.getElementById("lightboxModal")).hide();
+              navigateTo("book", { serviceId: matchService ? matchService.id : SALON_DATA.services[0].id });
+            };
+            bootstrap.Modal.getOrCreateInstance(document.getElementById("lightboxModal")).show();
+          }
+        }
+      });
+
+      // Booking form field listeners
+      document.getElementById("book-service").addEventListener("change", (e) => {
+        state.selectedServiceId = e.target.value;
+        state.selectedAddOnIds = [];
+        renderBookingAddOns();
+        updateBookingSummary();
+      });
+
+      document.getElementById("book-addons-list").addEventListener("change", (e) => {
+        if (e.target.classList.contains("addon-checkbox")) {
+          const id = e.target.value;
+          if (e.target.checked) {
+            if (!state.selectedAddOnIds.includes(id)) state.selectedAddOnIds.push(id);
+          } else {
+            state.selectedAddOnIds = state.selectedAddOnIds.filter(x => x !== id);
+          }
+          updateBookingSummary();
+        }
+      });
+
+      document.getElementById("book-staff").addEventListener("change", (e) => {
+        state.selectedStaffId = e.target.value;
+        updateBookingSummary();
+      });
+
+      document.getElementById("book-date").addEventListener("change", updateBookingSummary);
+      document.getElementById("book-reminder").addEventListener("change", updateBookingSummary);
+
+      // Booking submit
+      const bookingForm = document.getElementById("booking-form");
+      bookingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let valid = bookingForm.checkValidity();
+        if (!state.selectedTime) {
+          document.getElementById("time-error").classList.remove("d-none");
+          valid = false;
+        }
+        bookingForm.classList.add("was-validated");
+        if (!valid) return;
+
+        const service = SALON_DATA.services.find(s => s.id === state.selectedServiceId);
+        const staff = SALON_DATA.team.find(m => m.id === state.selectedStaffId);
+        const selectedAddOns = (service.addOns || []).filter(a => state.selectedAddOnIds.includes(a.id));
+        const total = service.price + selectedAddOns.reduce((sum, a) => sum + a.price, 0);
+        const ref = `GH-${Math.floor(100000 + Math.random() * 900000)}`;
+
+        document.getElementById("conf-ref").textContent = ref;
+        document.getElementById("conf-details").innerHTML = `
+          <div class="row g-2 small">
+            <div class="col-5 text-muted">Guest</div><div class="col-7 fw-semibold">${document.getElementById("book-name").value}</div>
+            <div class="col-5 text-muted">Service</div><div class="col-7 fw-semibold">${service.name} (${service.duration})</div>
+            <div class="col-5 text-muted">Add-ons</div><div class="col-7 fw-semibold">${selectedAddOns.length ? selectedAddOns.map(a => a.name).join(", ") : "None"}</div>
+            <div class="col-5 text-muted">Specialist</div><div class="col-7 fw-semibold">${staff ? staff.name : "First Available"}</div>
+            <div class="col-5 text-muted">Date &amp; Time</div><div class="col-7 fw-semibold">${document.getElementById("book-date").value} at ${state.selectedTime}</div>
+            <div class="col-5 text-muted">Estimated Total</div><div class="col-7 fw-bold" style="color: var(--gh-plum);">${formatPrice(total)}</div>
+            <div class="col-5 text-muted">Reminders</div><div class="col-7 fw-semibold">${document.getElementById("book-reminder").checked ? "Enabled (Email / SMS / WhatsApp)" : "Disabled"}</div>
+          </div>
+        `;
+
+        document.getElementById("booking-flow-wrap").classList.add("d-none");
+        document.getElementById("booking-confirmation").classList.remove("d-none");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("book-another-btn").addEventListener("click", () => {
+        bookingForm.reset();
+        bookingForm.classList.remove("was-validated");
+        state.selectedAddOnIds = [];
+        state.selectedTime = "";
+        document.querySelectorAll(".time-slot-btn").forEach(b => b.classList.remove("selected"));
+        initBookingUI();
+        document.getElementById("booking-confirmation").classList.add("d-none");
+        document.getElementById("booking-flow-wrap").classList.remove("d-none");
+      });
+
+      // Contact form submit
+      const contactForm = document.getElementById("contact-form");
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        contactForm.classList.add("was-validated");
+        if (!contactForm.checkValidity()) return;
+        document.getElementById("contact-success").classList.remove("d-none");
+        contactForm.reset();
+        contactForm.classList.remove("was-validated");
+      });
+    });
+  </script>
+</body>
+</html>
